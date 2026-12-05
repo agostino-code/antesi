@@ -1,0 +1,19 @@
+---
+interface Props {
+  class?: string;
+  tone?: 'color' | 'mono' | 'light';
+}
+const { class: cls = '', tone = 'color' } = Astro.props;
+const petal = tone === 'mono' ? '#103020' : tone === 'light' ? '#ff7a8c' : '#E0485C';
+const stem = tone === 'mono' ? '#103020' : tone === 'light' ? '#5ed598' : '#3FA065';
+---
+<svg viewBox="0 0 64 64" class={cls} aria-hidden="true" role="img" xmlns="http://www.w3.org/2000/svg">
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M21 9 L27 14 L32 8 L37 14 L43 9 L43 19 Q43 30 32 30 Q21 30 21 19 Z" stroke={petal} stroke-width="4.2"/>
+    <path d="M32 30 V47" stroke={stem} stroke-width="3.8"/>
+    <path d="M32 37 Q19 35 17 25 Q27 27 32 37" stroke={stem} stroke-width="3.4"/>
+  </g>
+  <circle cx="25" cy="53" r="2.2" fill={petal}/>
+  <circle cx="32" cy="53" r="2.2" fill={petal}/>
+  <circle cx="39" cy="53" r="2.2" fill={petal}/>
+</svg>

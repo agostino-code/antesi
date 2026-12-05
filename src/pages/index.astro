@@ -1,0 +1,309 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Tulip from '../components/Tulip.astro';
+import AgentConsole from '../components/AgentConsole';
+
+const base = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
+---
+<BaseLayout
+  title="Antesi — La contabilità che lavora in autonomia"
+  description="Classificazione fatture, download automatico dall'Agenzia delle Entrate, estratti conto, bilanci e forecasting: l'agente AI di Antesi lavora in continuo, mentre voi decidete."
+>
+  <!-- ============ HERO ============ -->
+  <section id="top" class="relative overflow-hidden">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="mx-auto max-w-6xl px-5 pt-16 pb-20 sm:px-8 sm:pt-20">
+      <div class="grid min-w-0 items-center gap-10 lg:grid-cols-[1.05fr_1fr] lg:gap-12">
+        <div class="min-w-0">
+          <p class="hero-in hero-badge" style="--hero-delay:0ms"><span class="dot"></span>In pilota · 2026–2027</p>
+          <h1 class="font-display hero-in mt-5 text-[2.75rem] leading-[1.02] sm:text-6xl lg:text-[4.4rem]" style="--hero-delay:60ms">
+            La contabilità<br />che lavora<br class="hidden sm:block" /> <span class="text-stem">da sola.</span>
+          </h1>
+          <p class="hero-in muted mt-6 max-w-xl text-lg leading-relaxed sm:text-xl" style="--hero-delay:110ms">
+            Fatte classificare fatture, scaricati cassetto fiscale ed estratti conto, proiettati bilanci ed forecast:
+            un agente AI che lavora in continuo — e un collaboratore che conferma.
+          </p>
+          <div class="hero-in mt-8 flex flex-wrap items-center gap-4" style="--hero-delay:150ms">
+            <button type="button" data-open-demo class="btn btn-primary">Richiedi la demo
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" class="h-4 w-4"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg>
+            </button>
+            <a href="#flow" class="btn btn-ghost">Vedi come funziona</a>
+          </div>
+          <div class="hero-in mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-muted" style="--hero-delay:190ms">
+            <span class="inline-flex items-center gap-1.5"><span class="inline-block h-1.5 w-1.5 rounded-full bg-stem"></span>Demo a fine gennaio 2027</span>
+            <span class="inline-flex items-center gap-1.5"><span class="inline-block h-1.5 w-1.5 rounded-full bg-petal"></span>Pilota con 3 studi da febbraio</span>
+          </div>
+        </div>
+
+        <div class="hero-in min-w-0" style="--hero-delay:120ms">
+          <AgentConsole client:load />
+          <p class="mt-4 flex items-center justify-center gap-2 text-center text-sm text-muted">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" class="h-4 w-4"><path d="M12 2 13.7 9.1l7.3 2-7.3 2L12 22l-1.7-8.9L3 11.1l7.3-2Z"/></svg>
+            <span>Simulazione del flusso lavora in continuo</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- stats strip -->
+      <div class="mt-16 grid grid-cols-2 gap-x-6 gap-y-10 md:mt-20 md:grid-cols-4">
+        {[
+          { value: '4.4', suffix: ' mln', label: 'Imprese attive in Italia', src: 'ISTAT 2021', digits: '1', initial: '4,4 mln' },
+          { value: '95', suffix: '%', label: 'Microimprese (≤ 9 addetti)', src: 'ISTAT', digits: '0', initial: '95%' },
+          { value: '119050', suffix: '', label: 'Commercialisti iscritti all’Albo', src: 'CNDCEC · fine 2025', digits: '0', initial: '119.050' },
+          { value: '-80', suffix: '%', label: 'Tempi di preparazione dei dati', src: 'stima interna', digits: '0', initial: '−80%' },
+        ].map((s) => (
+          <div class="border-l-2 border-line pl-5" data-reveal>
+            <div class="stat-num" data-count={s.value} data-suffix={s.suffix} data-digits={s.digits}>{s.initial}</div>
+            <p class="mt-2 text-sm leading-snug text-muted">{s.label}</p>
+            <p class="mt-1 font-mono text-[0.68rem] tracking-wider text-muted/80 uppercase">{s.src}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MISSION QUOTE ============ -->
+  <section class="border-y border-line bg-panel">
+    <div class="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
+      <div class="mx-auto max-w-3xl text-center" data-reveal>
+        <span class="inline-flex h-12 w-12 items-center justify-center">
+          <Tulip class="h-12 w-12" />
+        </span>
+        <blockquote class="font-display mt-6 text-3xl leading-[1.18] sm:text-4xl">
+          «Il dato grezzo è un bulbo: <span class="text-stem">con cura e metodo</span> diventa decisione.»
+        </blockquote>
+        <p class="muted mx-auto mt-6 max-w-xl text-base leading-relaxed">
+          In botanica, l’antesi è il momento in cui il fiore si schiude. Il nome nasce da una storia di famiglia:
+          la coltivazione dei tulipani.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FEATURES ============ -->
+  <section id="features" class="scroll-mt-24">
+    <div class="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-24">
+      <div class="section-head max-w-2xl" data-reveal>
+        <p class="section-kicker">Capacità</p>
+        <h2 class="font-display text-4xl sm:text-5xl">Cinque capacità,<br class="hidden sm:block" /> un agente che opera.</h2>
+        <p class="muted text-lg leading-relaxed">Non un elenco di funzioni: un flusso che si autoalimenta. Ogni passaggio è un pezzo di un’unica catena, pronta per il vostro controllo.</p>
+      </div>
+
+      <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-6">
+        <!-- Featured: classificazione -->
+        <article class="card flex flex-col p-7 lg:col-span-4" data-reveal>
+          <div class="flex items-center gap-4">
+            <span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" class="h-6 w-6"><path d="M5 3h14v18l-2.4-1.6L14.2 21l-2.2-1.6L9.8 21l-2.4-1.6L5 21Z"/><path d="M9 8h6M9 12h6"/><path d="m8 16.5 1.6 1.6L12.5 15"/></svg></span>
+            <div>
+              <h3 class="font-display text-2xl">Classificazione fatture AI</h3>
+              <p class="font-mono text-[0.7rem] uppercase tracking-wider text-petal">in fase pilota</p>
+            </div>
+          </div>
+          <p class="muted mt-4 leading-relaxed">Ogni fattura entrante viene letta, classificata e abbinata: aliquota, fornitore, ditta e destinazione. Il modello impara dalle correzioni del collaboratore.</p>
+          <div class="mt-6 grid gap-3 sm:grid-cols-2">
+            <div class="rounded-xl border border-line bg-panel-2 p-4">
+              <p class="font-mono text-[0.66rem] tracking-widest text-muted uppercase">Fattura #1043 · SdI</p>
+              <p class="mt-2 text-sm font-semibold text-ink">Imponibile € 1.284,00</p>
+              <p class="text-xs text-muted">Fornitore: Alfa Energia · IVA 22%</p>
+            </div>
+            <div class="flex flex-col justify-between rounded-xl border border-stem/35 bg-stem/10 p-4">
+              <div class="flex h-full items-center gap-3">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" class="h-6 w-6 text-stem"><path d="M12 3.5 13.4 9l5.6 2.6L13.4 14 12 19.5 10.6 14 5 11.6 10.6 9Z"/></svg>
+                <div>
+                  <p class="text-xs font-semibold uppercase tracking-wider text-stem">Classificata</p>
+                  <p class="text-sm font-semibold text-ink">«Utenze / energia»</p>
+                </div>
+              </div>
+              <p class="tabular mt-3 text-right font-display text-3xl text-stem">98,2%</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Monitor continuo -->
+        <article class="card flex flex-col p-7 lg:col-span-2" data-reveal>
+          <span class="icon-tile petal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" class="h-6 w-6"><path d="M3 12h4l2.5-6 5 12 2.5-6H21"/></svg></span>
+          <h3 class="font-display mt-4 text-xl">Monitoramento continuo</h3>
+          <p class="muted mt-2 text-sm leading-relaxed">Dashboard sempre fresca: report sintetici e alert spediti al consulente, in tempo reale.</p>
+          <div class="mt-auto rounded-lg border border-line bg-panel-2 p-3 font-mono text-[0.68rem] leading-6 text-muted">
+            <p><span class="text-stem">●</span> dashboard aggiornata — 02:14</p>
+            <p><span class="text-petal">●</span> alert scostamento Q1 · 92%</p>
+            <p><span class="text-ink">●</span> report notturno inviato</p>
+          </div>
+        </article>
+
+        <!-- Canali ufficiali -->
+        <article class="card flex flex-col p-7 lg:col-span-2" data-reveal>
+          <span class="icon-tile forest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" class="h-6 w-6"><path d="M4 20V9.5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2V20"/><path d="M4 17h16M7 13h2m5 0h2M9 20v-4h6v4"/></svg></span>
+          <h3 class="font-display mt-4 text-xl">Cassetto fiscale / SdI</h3>
+          <p class="muted mt-2 text-sm leading-relaxed">Import automatico dal Cassetto fiscale e dallo SdI: fatture, liquidazioni e F24 senza scaricare a mano.</p>
+          <ul class="mt-4 space-y-2 text-sm text-muted">
+            <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-stem"></span>SdI — sync ogni giorno</li>
+            <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-stem"></span>Cassetto — fatture & documenti</li>
+            <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-stem"></span>F24 / LIPE pronti per l’invio</li>
+          </ul>
+        </article>
+
+        <!-- Estratti conto -->
+        <article class="card flex flex-col p-7 lg:col-span-2" data-reveal>
+          <span class="icon-tile blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" class="h-6 w-6"><path d="M3 10.5 12 4l9 6.5"/><path d="M5 10.5V20m14-9.5V20m-17 9.5h20M8 14v4m3.5-4v4m3.5-4v4m3.5-4v4"/></svg></span>
+          <h3 class="font-display mt-4 text-xl">Estratti conto automatici</h3>
+          <p class="muted mt-2 text-sm leading-relaxed">Banche via open banking (PSD2): movimenti importati, letti e riconciliati con la contabilità.</p>
+          <ul class="mt-4 space-y-2.5 text-sm">
+            <li class="flex items-center justify-between gap-2 rounded-md border border-line bg-panel-2 px-3 py-2"><span class="tabular">+ € 2.100,00</span><span class="text-xs text-stem font-semibold">incassato</span></li>
+            <li class="flex items-center justify-between gap-2 rounded-md border border-line bg-panel-2 px-3 py-2"><span class="tabular">− € 480,00</span><span class="text-xs text-muted font-semibold">affitto</span></li>
+            <li class="flex items-center justify-between gap-2 rounded-md border border-line bg-panel-2 px-3 py-2"><span class="tabular">− € 1.940,00</span><span class="text-xs text-muted font-semibold">fornitore</span></li>
+          </ul>
+        </article>
+
+        <!-- Bilanci & forecasting -->
+        <article class="card flex flex-col p-7 lg:col-span-2" data-reveal>
+          <span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" class="h-6 w-6"><path d="M3 17.5 9 10.5l3 3 6-8.5"/><path d="M15 4.5h6v6"/></svg></span>
+          <h3 class="font-display mt-4 text-xl">Bilanci &amp; forecasting</h3>
+          <p class="muted mt-2 text-sm leading-relaxed">Proiezioni di budget, margini e scadenze: forecast aggiornato in continuo, alert su scostamenti.</p>
+          <div class="mt-auto flex h-16 items-end gap-2 pt-4" aria-hidden="true">
+            {[62, 74, 68, 84, 79, 92].map((h, i) => (
+              <div key={i} class="flex flex-1 flex-col justify-end">
+                <div class="rounded-t-md" style={`background: linear-gradient(to top, color-mix(in srgb, var(--stem) 45%, transparent), var(--stem)); height: ${h * 0.58}px`}></div>
+              </div>
+            ))}
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ COME FUNZIONA ============ -->
+  <section id="flow" class="border-t border-line bg-panel-2">
+    <div class="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-24">
+      <div class="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
+        <div class="lg:sticky lg:top-28 lg:self-start" data-reveal>
+          <p class="section-kicker">Come funziona</p>
+          <h2 class="font-display mt-3 text-4xl sm:text-5xl">Dal bulbo<br />all’antesi</h2>
+          <p class="muted mt-5 text-lg leading-relaxed">Un percorso a quattro passi che trasforma il dato grezzo in una decisione tempestiva — sempre con un umano al volante.</p>
+          <div class="mt-8">
+            <Tulip class="h-20 w-20" />
+          </div>
+        </div>
+
+        <ol class="relative space-y-12 border-l border-line pl-8">
+          {[
+            { num: '01', name: 'Bulbo', tag: 'Raccolta', desc: 'Fatture, SdI, estratti conto e gestionale entrano in un unico flusso: niente più data entry manuale.', chip: 'SdI · Cassetto · Open Banking' },
+            { num: '02', name: 'Linfa', tag: 'Metodo', desc: 'Pulizia, normalizzazione e strutturazione automatica: classificazione AI, riconciliazione e controllo.', chip: 'Classificazione · Riconciliazione' },
+            { num: '03', name: 'Germoglio', tag: 'Informazioni', desc: 'Dashboard e report pronti all’interpretazione diretta: cruscotti per ditta, KPI e alert in continuo.', chip: 'Dashboard · Report sintetici' },
+            { num: '04', name: 'Antesi', tag: 'Decisione', desc: 'Lo studio decide, l’agente prepara: le scelte strategiche arrivano al momento giusto.', chip: 'Decisioni tempestive' },
+          ].map((s, i) => (
+            <li class="relative" data-reveal style={`--reveal-delay:${i * 110}ms`}>
+              <span class="absolute -left-[2.65rem] top-1 flex h-4 w-4 items-center justify-center">
+                <span class="h-3.5 w-3.5 rounded-full border-2 border-stem bg-bg"></span>
+              </span>
+              <p class="font-mono text-[0.72rem] tracking-widest text-stem uppercase">{s.num} · {s.tag}</p>
+              <h3 class="font-display mt-1.5 text-3xl">{s.name}</h3>
+              <p class="muted mt-2 leading-relaxed">{s.desc}</p>
+              <p class="mt-3 inline-flex rounded-full border border-line bg-panel px-3.5 py-1.5 font-mono text-[0.7rem] tracking-wider text-muted uppercase">{s.chip}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ IL FLUSSO IN AZIONE ============ -->
+  <section class="scroll-mt-24 border-t border-line bg-panel">
+    <div class="mx-auto max-w-6xl px-5 py-20 sm:px-8">
+      <div class="grid items-center gap-12 lg:grid-cols-[1fr_1.25fr] lg:gap-16">
+        <div data-reveal>
+          <p class="section-kicker">In azione</p>
+          <h2 class="font-display mt-3 text-4xl leading-[1.05] sm:text-5xl">Guardate l’agente<br />al lavoro</h2>
+          <p class="muted mt-6 text-lg leading-relaxed">Il cerchio: un agente che rilegge i dati, li classifica e ne fa fiorire decisioni. Il loop è continuo, le conferme sono umane.</p>
+          <dl class="mt-8 grid grid-cols-3 gap-4 border-t border-line pt-6">
+            <div><dt class="font-mono text-[0.68rem] tracking-widest text-muted uppercase">Cicli/giorno</dt><dd class="tabular font-display mt-1 text-2xl">24</dd></div>
+            <div><dt class="font-mono text-[0.68rem] tracking-widest text-muted uppercase">Latenza</dt><dd class="tabular font-display mt-1 text-2xl">38 s</dd></div>
+            <div><dt class="font-mono text-[0.68rem] tracking-widest text-muted uppercase">Confidenza AI</dt><dd class="tabular font-display mt-1 text-2xl">98,2%</dd></div>
+          </dl>
+        </div>
+        <div data-reveal style="--reveal-delay:140ms">
+          <div class="relative overflow-hidden rounded-[1.6rem] border border-line shadow-lg">
+            <video
+              class="block aspect-video w-full object-cover"
+              poster={`${base}/brand/hero-tulip-poster.png`}
+              controls
+              data-src={`${base}/brand/hero-tulip.mp4`}
+              autoplay loop muted playsinline
+              aria-label="Antesi — l'agente di contabilità in azione"
+              preload="none"
+            ></video>
+            <div aria-hidden="true" class="pointer-events-none absolute inset-0 rounded-[1.6rem] ring-1 ring-inset ring-black/5"></div>
+          </div>
+          <p class="mt-4 text-center text-xs text-muted">Video generato con LTX-2.5 — Antesi · 2027</p>
+          <script>
+            const v = document.querySelector('video[data-src]');
+            if (v) {
+              const load = () => { if (!v.getAttribute('src')) v.setAttribute('src', v.dataset.src); };
+              if ('IntersectionObserver' in window) {
+                const io = new IntersectionObserver((es) => {
+                  for (const e of es) if (e.isIntersecting) { load(); io.disconnect(); }
+                }, { rootMargin: '320px' });
+                io.observe(v);
+              } else {
+                load();
+              }
+              if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                v.pause();
+                v.removeAttribute('autoplay');
+                v.muted = true;
+              }
+            }
+          </script>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CTA FINALE ============ -->
+  <section id="cta" class="scroll-mt-24">
+    <div class="mx-auto max-w-6xl px-5 py-20 sm:px-8">
+      <div class="cta-panel relative overflow-hidden rounded-[2.2rem] px-7 py-16 text-center sm:px-14 sm:py-20" style="color:#f5f1e7;" data-reveal>
+        <div aria-hidden="true" class="pointer-events-none absolute -right-16 -bottom-20 h-72 w-72 opacity-[0.13]">
+          <Tulip tone="light" class="h-full w-full" />
+        </div>
+        <div aria-hidden="true" class="pointer-events-none absolute -left-20 -top-20 h-64 w-64 rounded-full" style="background: radial-gradient(circle, color-mix(in srgb, var(--stem) 34%, transparent), transparent 70%);"></div>
+        <div class="relative mx-auto max-w-2xl">
+          <h2 class="font-display text-4xl leading-[1.06] sm:text-5xl" style="color:#f5f1e7;">Pronti a far fiorire<br class="hidden sm:block" /> la vostra contabilità?</h2>
+          <p class="mt-6 text-lg leading-relaxed" style="color: color-mix(in srgb, var(--bg) 72%, transparent);">Demo a fine gennaio 2027. Pilota con i primi studi da febbraio: 3 studi, 30 ditte in prova gratuita.</p>
+          <div class="mt-9 flex justify-center">
+            <button type="button" data-open-demo class="btn btn-light !px-7 !py-4">Richiedi la demo
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" class="h-5 w-5"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section id="faq" class="scroll-mt-24">
+    <div class="mx-auto max-w-6xl px-5 pb-24 sm:px-8">
+      <div class="section-head max-w-2xl" data-reveal>
+        <p class="section-kicker">Domande</p>
+        <h2 class="font-display text-4xl sm:text-5xl">Domande frequenti</h2>
+      </div>
+      <div class="max-w-3xl" data-reveal>
+        {[
+          { q: 'Come vengono acquisiti i dati?', a: 'L’agente si collega ai canali che già usate: SdI e cassetto fiscale con deleghe ufficiali, provider API autorizzati (es. A-Cube) e open banking PSD2. Lo studio resta il gestore dei dati: nessun rapporto diretto con l’Agenzia delle Entrate o i clienti finali — resta tutto nelle mani dello studio.' },
+          { q: 'I dati sono protetti?', a: 'Sì: data center in regione UE, cifratura end-to-end, dati separati per studio a livello di database, MFA e accessi tracciati. Antesi agisce come responsabile del trattamento per lo studio (art. 28), con accordo dedicato — e i dati usati per addestrare i modelli sono sempre anonimizzati.' },
+          { q: 'Cosa succede se l’agente sbaglia?', a: 'Niente auto-approvazione: ogni registrazione è proposta e confermata da un umano. Controlli di quadratura, polizza RC professionale e, in fase pilota, polizza cyber dedicata. L’agente prepara, lo studio decide — non il contrario.' },
+          { q: 'Perché vale la pena?', a: 'Le microimprese in Italia sono ~95% dei 4,4 mln di imprese attive (ISTAT) e hanno pochi strumenti di controllo propri: i dati passano dagli studi. Radix libera i collaboratori dalle attività ripetitive — fino a −80% del tempo di preparazione — per dedicarsi a controllo e consulenza.' },
+          { q: 'Quando è il pilota?', a: 'Demo a fine gennaio 2027. Febbraio 2027: avvio pilota con 3 studi e 30 ditte in prova gratuita. Luglio 2027: conversione dei pilota a pagamento, obiettivo 100 ditte a fine anno.' },
+        ].map((f, i) => (
+          <details class="faq-details" id={`faq-${i}`} data-reveal style={`--reveal-delay:${i * 80}ms`}>
+            <summary>
+              <span>{f.q}</span>
+              <svg class="faq-chev h-5 w-5 text-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+            </summary>
+            <div class="faq-inner">{f.a}</div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

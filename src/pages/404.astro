@@ -1,0 +1,12 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Tulip from '../components/Tulip.astro';
+---
+<BaseLayout title="Pagina non trovata — Antesi" description="La pagina non esiste.">
+  <section class="mx-auto flex max-w-6xl flex-col items-center px-5 py-28 text-center sm:px-8">
+    <Tulip class="h-20 w-20" />
+    <h1 class="font-display mt-8 text-5xl sm:text-6xl">Pagina non trovata</h1>
+    <p class="muted mt-5 max-w-md text-lg leading-relaxed">Quello che cerchi è scomparso, oppure mai esistito. Prova dal punto di partenza.</p>
+    <a href="/" class="btn btn-primary mt-8">Torna alla home</a>
+  </section>
+</BaseLayout>
